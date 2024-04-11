@@ -12,7 +12,7 @@ It's better to explicitly say that even if all DEX endpoints go down, this shoul
 3) Deploy DEX daemonset to the cluster: [Example](https://github.com/pulsepointinc/kube-manifests/commit/c64bb25ca8d765c2a339b1839258d1707eb95661)
 
 Use proper parameters in the configmap:
-- change all `ma2-api-et-k8s-prod.pulse.prod` to the LoadBalancer from the point 1.
+- change all `ma2-api-et-k8s-prod.pulse.prod` to the LoadBalancer from point 1.
 - change the `ma2` part in
 ```
       localUserName: ${USER}_ma2
@@ -28,7 +28,7 @@ Ensure you're logged in as root. You need to specify the **full** path to a pupp
 5) Set `kubernetes_kubeadm::master::dex_enabled: true` and file modes in hiera:
 [Enabling DEX](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L48), [File modes](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L31-L33)
 
-6) Ensure that `kubernetes_kubeadm::master::kubernetes_api_lb_name` is present and has the same value as in the point 1. 
+6) Ensure that `kubernetes_kubeadm::master::kubernetes_api_lb_name` is present and has the same value as in point 1. 
 [Example](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L47)
 
 7) Enable and run puppet on the kubemaster nodes (one by one!):
