@@ -37,4 +37,4 @@ root@ma2-et-k8s-master-prod01 ~ # puppet agent --enable && puppet agent -t
 ```
 and check logs of the kube-apiserver and dex pods
 
-7) Update scripts in [pulsepointinc/kubernetes](https://github.com/pulsepointinc/kubernetes/tree/master) (master branch): [Example](https://github.com/pulsepointinc/kubernetes/commit/97dcd4b2c0ff8e485ac50780fb995b94f04ce125)
+8) Update scripts in [pulsepointinc/kubernetes](https://github.com/pulsepointinc/kubernetes/tree/master) (master branch): [Example](https://github.com/pulsepointinc/kubernetes/commit/97dcd4b2c0ff8e485ac50780fb995b94f04ce125)
