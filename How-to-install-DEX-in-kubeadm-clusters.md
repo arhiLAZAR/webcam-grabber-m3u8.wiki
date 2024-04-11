@@ -35,6 +35,6 @@ Ensure you're logged in as root. Otherwise, you'd need to specify the **full** p
 ```
 root@ma2-et-k8s-master-prod01 ~ # puppet agent --enable && puppet agent -t
 ```
-+ check logs of the kube-apiserver and dex pods
+and check logs of the kube-apiserver and dex pods
 
 7) Update scripts in [pulsepointinc/kubernetes](https://github.com/pulsepointinc/kubernetes/tree/master) (master branch): [Example](https://github.com/pulsepointinc/kubernetes/commit/97dcd4b2c0ff8e485ac50780fb995b94f04ce125)
