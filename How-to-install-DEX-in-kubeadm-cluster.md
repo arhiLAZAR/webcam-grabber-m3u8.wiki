@@ -14,5 +14,20 @@ Better to explicitly specify that even if all DEX endpoints go down this should 
 root@ma2-et-k8s-master-prod01 ~ # puppet agent --disable "Enabling DEX"
 ```
 Ensure you're logged in as root, using sudo you need to specify full path to puppet's binary.
-
+the 
 4) Set `kubernetes_kubeadm::master::dex_enabled: true` and file modes in puppet's hiera:
+[Example 1](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L48), [Example 2](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L31-L33)
+
+5) Ensure that `kubernetes_kubeadm::master::kubernetes_api_lb_name` is present and has the same value as in 1. 
+[Example](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L47)
+
+6) Deploy DEX daemonset to the cluster: [Example](https://github.com/pulsepointinc/kube-manifests/commit/c64bb25ca8d765c2a339b1839258d1707eb95661)
+You should use proper parameters in the configmap in examlpe above:
+- change all `ma2-api-et-k8s-prod.pulse.prod` to the LoadBalancer from 1.
+- change the `ma2` part in
+```
+      localUserName: ${USER}_ma2
+      localRootCA: ${HOME}/.kube/ma2/ca.cert
+```
+
+7) update scripts
