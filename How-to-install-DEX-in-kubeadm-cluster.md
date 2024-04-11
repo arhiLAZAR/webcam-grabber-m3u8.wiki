@@ -7,7 +7,7 @@ server: https://ma2-api-et-k8s-prod.pulse.prod:6443
 
 2) Ask the NETENG team to add the DEX port to this LoadBalancer config. Example: [NETENG-5556](https://ppinc.atlassian.net/issues/NETENG-5556).
 
-It's better to explicitly say that even if all DEX endpoints go down this should NOT cause the LoadBalancer to go down as well.
+It's better to explicitly say that even if all DEX endpoints go down, this should NOT cause the LoadBalancer to go down as well.
 
 3) Deploy DEX daemonset to the cluster: [Example](https://github.com/pulsepointinc/kube-manifests/commit/c64bb25ca8d765c2a339b1839258d1707eb95661)
 
