@@ -23,7 +23,7 @@ Use proper parameters in the configmap:
 ```
 root@ma2-et-k8s-master-prod01 ~ # puppet agent --disable "Enabling DEX"
 ```
-Ensure you're logged in as root. You need to specify the **full** path to a puppet's binary while using sudo.
+Ensure you're logged in as root. Otherwise, you'd need to specify the **full** path to a puppet's binary while using sudo.
  
 5) Set `kubernetes_kubeadm::master::dex_enabled: true` and file modes in hiera:
 [Enabling DEX](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L48), [File modes](https://github.com/pulsepointinc/puppet/blob/95695dc25eeb8cdba997b76452f4b6aafc26a979/hieradata/roles/et_k8s_master_prod_ma2.yaml#L31-L33)
