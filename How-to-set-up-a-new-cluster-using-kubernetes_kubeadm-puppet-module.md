@@ -4,4 +4,4 @@
 
 ## Installation
 1. Create a NETENG ticket to setup a LoadBalancer for kube API. [Example](https://ppinc.atlassian.net/browse/NETENG-5730)
-2. Check `dmesg -T`, `journalctl -f` and `puppet agent -t` on all nodes. It will be easier to resetup any broken node now, than debug it later
+2. Check `dmesg -T`, `journalctl -f`, `uname -a` and `puppet agent -t` on all nodes. It will be easier to resetup any broken node now, than debug it later
